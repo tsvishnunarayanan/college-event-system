@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><title>Login</title></head>
+<body>
+<h2>Login</h2>
+<input id="email" placeholder="email"/><br/>
+<input id="password" type="password" placeholder="password"/><br/>
+<button id="btn">Login</button>
+<script>
+document.getElementById('btn').addEventListener('click', async ()=>{
+  const res = await fetch('/api/login', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email:document.getElementById('email').value, password:document.getElementById('password').value})});
+  const j = await res.json();
+  alert(JSON.stringify(j));
+  if (res.ok && j.status==='success') {
+    if (j.user.role==='admin') window.location='/admin'; else window.location='/student';
+  }
+});
+</script>
+</body></html>

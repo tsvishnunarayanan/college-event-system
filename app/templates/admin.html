@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"/><title>Admin</title></head><body>
+<h2>Admin Dashboard</h2>
+<button onclick="fetch('/api/logout',{method:'POST'}).then(()=>window.location='/')">Logout</button>
+<h3>Create Event</h3>
+<input id="ev_title" placeholder="title"/><br/>
+<input id="ev_desc" placeholder="description"/><br/>
+<input id="ev_loc" placeholder="location"/><br/>
+<input id="ev_start" placeholder="YYYY-MM-DD HH:MM:SS"/><br/>
+<input id="ev_end" placeholder="YYYY-MM-DD HH:MM:SS"/><br/>
+<button id="create">Create</button>
+<h3>Registrations <button id="refresh">Refresh</button></h3>
+<table id="regs"><thead><tr><th>Reg</th><th>User</th><th>Event</th><th>Ticket</th><th>Status</th></tr></thead><tbody></tbody></table>
+<script>
+document.getElementById('create').addEventListener('click', async ()=>{
+  const body={title:document.getElementById('ev_title').value, description:document.getElementById('ev_desc').value, location:document.getElementById('ev_loc').value, start_datetime:document.getElementById('ev_start').value, end_datetime:document.getElementById('ev_end').value};
+  const res=await fetch('/api/events',{method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)}); alert(JSON.stringify(await res.json())); loadRegs();
+});
+async function loadRegs(){ const res=await fetch('/api/admin/registrations'); const j=await res.json(); const tb=document.querySelector('#regs tbody'); tb.innerHTML=''; (j.registrations||[]).forEach(r=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${r.registration_id}</td><td>${r.user_name}</td><td>${r.event_title}</td><td>${r.ticket_token}</td><td>${r.status}</td>`; tb.appendChild(tr); }); }
+document.getElementById('refresh').addEventListener('click', loadRegs); loadRegs();
+</script></body></html>
