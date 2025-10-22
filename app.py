@@ -9,7 +9,8 @@ from functools import wraps
 
 load_dotenv()
 
-app = Flask(__name__, static_folder='static', template_folder='templates')
+
+app = Flask(__name__, template_folder="app/templates")
 app.secret_key = os.getenv('FLASK_SECRET', 'change_this_to_random')
 
 def get_db_connection():
